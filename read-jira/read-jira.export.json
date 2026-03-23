@@ -1,0 +1,139 @@
+{
+  "skill": {
+    "name": "read-jira",
+    "version": "1.0.0",
+    "author": "abmaheshwari",
+    "created": "2026-03-23",
+    "description": "Fetch and display Jira issue details from Atlassian Jira server",
+    "category": "productivity",
+    "tags": ["jira", "atlassian", "issue-tracking", "project-management"],
+    "requirements": {
+      "mcpServers": [
+        {
+          "name": "atlassian-node-mcp",
+          "package": "@automize-sdk/atlassian-node-mcp",
+          "required": true
+        }
+      ],
+      "tools": [
+        "mcp__atlassian-node-mcp__getJiraIssue",
+        "AskUserQuestion"
+      ],
+      "environment": {
+        "JIRA_URL": {
+          "description": "Your Atlassian Jira instance URL",
+          "example": "https://your-domain.atlassian.net",
+          "required": true
+        },
+        "JIRA_EMAIL": {
+          "description": "Your Jira account email",
+          "example": "user@example.com",
+          "required": true
+        },
+        "JIRA_API_TOKEN": {
+          "description": "Jira API token for authentication",
+          "example": "YOUR_API_TOKEN_HERE",
+          "required": true,
+          "sensitive": true
+        }
+      }
+    },
+    "files": [
+      {
+        "path": "read-jira.md",
+        "type": "skill",
+        "description": "Main skill file"
+      },
+      {
+        "path": "README-read-jira.md",
+        "type": "documentation",
+        "description": "Comprehensive documentation"
+      }
+    ],
+    "installation": {
+      "steps": [
+        "Install Atlassian MCP server: npm install -g @automize-sdk/atlassian-node-mcp",
+        "Configure MCP server in Claude Code settings with Jira credentials",
+        "Copy read-jira.md to your Claude skills directory",
+        "Restart Claude Code or reload skills"
+      ],
+      "skillsDirectory": [
+        "~/.claude/skills/",
+        "<project>/.claude/skills/"
+      ]
+    },
+    "usage": {
+      "command": "/read-jira",
+      "interaction": "interactive",
+      "input": {
+        "issueId": {
+          "type": "string",
+          "description": "Jira issue ID or key",
+          "example": "WTR-12092",
+          "required": true,
+          "prompt": "What is the Jira issue ID you want to read?"
+        }
+      },
+      "output": {
+        "fields": [
+          {
+            "name": "Issue Key",
+            "source": "fields.key or key",
+            "description": "Unique issue identifier"
+          },
+          {
+            "name": "Title",
+            "source": "fields.summary",
+            "description": "Issue summary"
+          },
+          {
+            "name": "Description",
+            "source": "fields.description",
+            "description": "Detailed issue description"
+          },
+          {
+            "name": "Status",
+            "source": "fields.status.name",
+            "description": "Current issue status"
+          },
+          {
+            "name": "Assignee",
+            "source": "fields.assignee.displayName",
+            "description": "Assigned user",
+            "optional": true
+          },
+          {
+            "name": "Priority",
+            "source": "fields.priority.name",
+            "description": "Issue priority level"
+          }
+        ]
+      }
+    },
+    "configuration": {
+      "customizable": true,
+      "options": {
+        "additionalFields": {
+          "description": "Additional Jira fields that can be displayed",
+          "examples": [
+            "fields.reporter.displayName",
+            "fields.created",
+            "fields.updated",
+            "fields.labels",
+            "fields.components",
+            "fields.fixVersions"
+          ]
+        },
+        "outputFormat": {
+          "description": "Output can be customized for different formats",
+          "options": ["concise", "detailed", "json"]
+        }
+      }
+    },
+    "metadata": {
+      "license": "MIT",
+      "repository": "https://github.com/anthropics/claude-code",
+      "documentation": "README-read-jira.md"
+    }
+  }
+}
