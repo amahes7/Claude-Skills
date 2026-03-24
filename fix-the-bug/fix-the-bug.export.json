@@ -1,0 +1,201 @@
+{
+  "skill": {
+    "name": "fix-the-bug",
+    "version": "1.0.0",
+    "created": "2026-03-24",
+    "author": "Claude CLI Skills",
+    "description": "Fetch Jira issue, identify repository, and systematically debug and fix the issue like a senior dev.",
+    "category": "debugging",
+    "tags": [
+      "jira",
+      "debugging",
+      "systematic",
+      "integration",
+      "testing",
+      "bugfix",
+      "root-cause-analysis"
+    ],
+    "compatibility": {
+      "claudeCliVersion": ">=1.0.0",
+      "skillsSupport": true,
+      "mcpServers": [
+        "atlassian-node-mcp"
+      ]
+    }
+  },
+  "files": {
+    "SKILL.md": {
+      "size": "16KB",
+      "description": "Main skill instructions for Claude to follow"
+    },
+    "README.md": {
+      "size": "9.5KB",
+      "description": "User documentation and usage guide"
+    }
+  },
+  "usage": {
+    "invocation": "/fix-the-bug",
+    "arguments": "[optional: Jira issue ID]",
+    "examples": [
+      "/fix-the-bug WTR-12092",
+      "/fix-the-bug PROJ-1234",
+      "/fix-the-bug"
+    ]
+  },
+  "features": [
+    "Fetches Jira issues via Atlassian MCP",
+    "Identifies target repository from Jira metadata",
+    "Extracts technical details from Jira description and comments",
+    "6-phase systematic debugging methodology",
+    "Root cause analysis with Five Whys technique",
+    "Hypothesis-driven testing approach",
+    "Creates Git branches with Jira reference (fix/JIRA-KEY-desc)",
+    "Generates commits with Jira reference (fix(JIRA-KEY): description)",
+    "Adds tests based on Jira reproduction steps",
+    "Provides summary for updating Jira ticket",
+    "Complete workflow from ticket to fix"
+  ],
+  "requirements": {
+    "essential": [
+      "Claude CLI with skills support",
+      "Atlassian MCP Server configured",
+      "Git repository",
+      "Jira access credentials"
+    ],
+    "optional": [
+      "Local development environment",
+      "Test framework setup",
+      "CI/CD pipeline"
+    ]
+  },
+  "workflow": {
+    "phases": [
+      {
+        "phase": 0,
+        "name": "Fetch Jira",
+        "duration": "5 minutes",
+        "description": "Get Jira issue, identify repository, extract technical details"
+      },
+      {
+        "phase": 1,
+        "name": "Understand",
+        "duration": "10 minutes",
+        "description": "Combine Jira info with code investigation, reproduce issue"
+      },
+      {
+        "phase": 2,
+        "name": "Root Cause",
+        "duration": "15 minutes",
+        "description": "Five Whys, trace execution, connect to Jira report"
+      },
+      {
+        "phase": 3,
+        "name": "Hypotheses",
+        "duration": "5 minutes",
+        "description": "Brainstorm solutions, rank by likelihood"
+      },
+      {
+        "phase": 4,
+        "name": "Test",
+        "duration": "Iterative",
+        "description": "Create branch, test hypotheses, verify against Jira"
+      },
+      {
+        "phase": 5,
+        "name": "Implement",
+        "duration": "10 minutes",
+        "description": "Clean fix, add tests, code review"
+      },
+      {
+        "phase": 6,
+        "name": "Document",
+        "duration": "5 minutes",
+        "description": "Commit with Jira reference, summary, prepare Jira update"
+      }
+    ],
+    "totalEstimate": "50-60 minutes for typical bug"
+  },
+  "integrations": {
+    "jira": {
+      "mcpTools": [
+        "mcp__atlassian-node-mcp__getJiraIssue",
+        "mcp__atlassian-node-mcp__searchJiraIssuesUsingJql"
+      ],
+      "fieldsUsed": [
+        "key",
+        "summary",
+        "description",
+        "status",
+        "priority",
+        "assignee",
+        "reporter",
+        "components",
+        "labels",
+        "comments"
+      ]
+    },
+    "git": {
+      "branchFormat": "fix/JIRA-KEY-description",
+      "commitFormat": "fix(JIRA-KEY): description",
+      "operations": [
+        "branch creation",
+        "commit",
+        "status check",
+        "log analysis",
+        "blame investigation"
+      ]
+    }
+  },
+  "outputs": {
+    "jiraAnalysis": {
+      "issueContext": "Complete Jira issue details",
+      "repositoryIdentification": "Target repository with confidence level",
+      "technicalExtraction": "Errors, stack traces, reproduction steps"
+    },
+    "debugging": {
+      "problemSummary": "Enhanced summary with Jira context",
+      "rootCause": "Specific file:line with explanation",
+      "hypothesesTested": "Documented test results for each approach",
+      "solution": "Clean implementation with tests"
+    },
+    "gitArtifacts": {
+      "branch": "fix/JIRA-KEY-description",
+      "commit": "With Jira reference and detailed message",
+      "tests": "Added based on Jira scenario"
+    },
+    "documentation": {
+      "debugSummary": "Complete summary with Jira context",
+      "jiraUpdate": "Prepared text for Jira comment",
+      "nextSteps": "Push, PR, Jira status update guidance"
+    }
+  },
+  "relatedSkills": [
+    {
+      "name": "read-jira",
+      "relationship": "Complementary - read Jira without fixing"
+    },
+    {
+      "name": "debug-me",
+      "relationship": "Parent - systematic debugging without Jira"
+    },
+    {
+      "name": "refactor-pr",
+      "relationship": "Follow-up - refactor after bug fix"
+    }
+  ],
+  "installation": {
+    "method": "tarball",
+    "archive": "fix-the-bug-skill.tar.gz",
+    "targetPath": "~/.claude/skills/fix-the-bug",
+    "installer": "INSTALL-fix-the-bug.sh",
+    "verification": "Check for SKILL.md in target path"
+  },
+  "metadata": {
+    "exportDate": "2026-03-24",
+    "exportVersion": "1.0",
+    "skillSize": "25.5KB",
+    "archiveSize": "~10KB",
+    "license": "Internal use",
+    "support": "See README-fix-the-bug.md"
+  }
+}
